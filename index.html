@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Dourado | Engenharia de Alta Performance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #d90429; 
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --header-height: 90px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 120px 0; }
+        
+        /* SOLUÇÃO PARA O ÍNDICE NÃO COBRIR O TÍTULO */
+        section { scroll-margin-top: var(--header-height); }
+
+        .tag { color: var(--accent); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; display: block; margin-bottom: 15px; }
+        .h2-title { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 40px; text-transform: uppercase; }
+
+        /* --- Header --- */
+        header {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; height: var(--header-height); }
+        .logo { font-weight: 900; font-size: 1.2rem; text-transform: uppercase; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; transition: var(--transition); }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* --- Hero --- */
+        .hero {
+            min-height: 100vh;
+            padding-top: var(--header-height);
+            display: flex; align-items: center; position: relative;
+            background: linear-gradient(to right, rgba(10,10,10,0.9), rgba(10,10,10,0.4)), 
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+        }
+        .hero h1 { font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 900; line-height: 0.9; margin: 20px 0; letter-spacing: -4px; text-transform: uppercase; }
+        .hero p { max-width: 550px; color: var(--text-dim); margin-bottom: 40px; font-size: 1.2rem; }
+        
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn { padding: 18px 32px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; text-decoration: none; border-radius: 2px; transition: var(--transition); display: inline-block; }
+        .btn-primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
+        .btn-outline { border: 1px solid white; color: white; }
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        .hero-stats { display: flex; gap: 50px; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 40px; }
+        .stat-box h3 { font-size: 2.8rem; font-weight: 800; color: var(--text-main); }
+        .stat-box p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+
+        /* --- About --- */
+        .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; }
+        .about-text p { font-size: 1.15rem; color: var(--text-dim); margin-bottom: 25px; }
+        .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .pillar-item h4 { color: var(--accent); margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
+
+        /* --- Services --- */
+        .services { background: var(--surface); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+        .service-card { background: var(--surface); padding: 60px 40px; transition: var(--transition); }
+        .service-card:hover { background: #1a1a1a; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 15px; text-transform: uppercase; }
+
+        /* --- Portfolio --- */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+        .portfolio-item { position: relative; height: 450px; background: #000; overflow: hidden; border: 1px solid var(--border); }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; transition: var(--transition); }
+        .portfolio-item:hover img { opacity: 0.15; transform: scale(1.05); }
+        .portfolio-content { position: absolute; bottom: 40px; left: 40px; }
+        .portfolio-content h3 { font-size: 1.5rem; text-transform: uppercase; margin-top: 10px; font-weight: 900; }
+
+        /* --- Footer --- */
+        footer { padding: 100px 0 50px; background: #050505; border-top: 4px solid var(--accent); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 60px; }
+        .footer-col h4 { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 30px; color: var(--accent); }
+        .footer-col a { text-decoration: none; color: var(--text-dim); transition: 0.3s; display: block; margin-bottom: 10px; }
+        .footer-col a:hover { color: white; }
+        .contact-info { font-size: 1.6rem; font-weight: 900; color: white; text-decoration: none; }
+
+        /* Floating WhatsApp */
+        .talk-btn { 
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; 
+            padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 2000; display: flex; align-items: center; gap: 10px; 
+            transition: var(--transition); 
+        }
+        .talk-btn:hover { transform: translateY(-5px); scale: 1.05; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+            .talk-btn { width: calc(100% - 60px); left: 30px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">JOÃO <span>DOURADO</span></div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <span class="tag">Engenharia de Estruturas</span>
+            <h1>Sistemas Metálicos<br>de Alta Performance</h1>
+            <p>Especialistas em projetos industriais, galpões e montagens de aço em Manaus com máxima precisão.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/5592995010476" class="btn btn-primary">Orçamento via WhatsApp</a>
+                <a href="#portfolio" class="btn btn-outline">Projetos Executados</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-box"><h3>15+</h3><p>Anos de Atuação</p></div>
+                <div class="stat-box"><h3>500+</h3><p>Obras Entregues</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding" id="sobre">
+        <div class="about-grid">
+            <div class="about-text">
+                <span class="tag">// Autoridade em Aço</span>
+                <h2 class="h2-title">Soluções Sob Medida</h2>
+                <p>Unimos engenharia de cálculo avançado com execução ágil para garantir que sua estrutura industrial seja segura, econômica e durável.</p>
+                <div class="pillars">
+                    <div class="pillar-item"><h4>Precisão</h4><p>Cálculo exato e desperdício zero.</p></div>
+                    <div class="pillar-item"><h4>Agilidade</h4><p>Cronogramas cumpridos com rigor.</p></div>
+                </div>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--border); padding: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">Nossa Missão</h3>
+                <p style="color: var(--text-dim);">Entregar infraestrutura metálica de alto padrão no Amazonas, superando as expectativas técnicas de cada cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services section-padding" id="servicos">
+        <div class="container">
+            <span class="tag">O que fazemos</span>
+            <h2 class="h2-title">Serviços Especializados</h2>
+            <div class="services-grid">
+                <div class="service-card"><h3>Galpões Industriais</h3><p>Construção completa de centros logísticos e fábricas.</p></div>
+                <div class="service-card"><h3>Mezaninos Metálicos</h3><p>Otimização de área útil para estoques e escritórios.</p></div>
+                <div class="service-card"><h3>Coberturas de Aço</h3><p>Sistemas termoacústicos para grandes vãos.</p></div>
+                <div class="service-card"><h3>Reforço Estrutural</h3><p>Segurança e manutenção para estruturas existentes.</p></div>
+                <div class="service-card"><h3>Passarelas e Pontes</h3><p>Infraestrutura metálica para acesso seguro.</p></div>
+                <div class="service-card"><h3>Projetos Especiais</h3><p>Fabricação de componentes sob demanda técnica.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding" id="portfolio">
+        <span class="tag">Resultados</span>
+        <h2 class="h2-title">Obras Recentes</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=800" alt="Obra 1">
+                <div class="portfolio-content"><h3>Centro Logístico</h3></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=800" alt="Obra 2">
+                <div class="portfolio-content"><h3>Terminal de Cargas</h3></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800" alt="Obra 3">
+                <div class="portfolio-content"><h3>Estrutura Corporativa</h3></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800" alt="Obra 4">
+                <div class="portfolio-content"><h3>Planta de Produção</h3></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800" alt="Obra 5">
+                <div class="portfolio-content"><h3>Sistema de Cobertura</h3></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800" alt="Obra 6">
+                <div class="portfolio-content"><h3>Mezanino de Carga</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 25px;">JOÃO <span>DOURADO</span></div>
+                    <p style="color: var(--text-dim);">Engenharia de precisão e estruturas de aço em Manaus.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Mapa</h4>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#portfolio">Portfólio</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato Direto</h4>
+                    <a href="tel:92995010476" class="contact-info">(92) 99501-0476</a>
+                    <p style="color: var(--text-dim); margin-top: 10px;">contato@joaodourado.com.br</p>
+                    <p style="color: var(--text-dim); font-size: 0.8rem;">Manaus, AM - Brasil</p>
+                </div>
+            </div>
+            <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--border); font-size: 0.8rem; color: #444;">
+                <p>© 2026 João Dourado Metal Structures. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5592995010476" class="talk-btn" target="_blank">
+        <span>Fale Conosco</span>
+    </a>
+
+</body>
+</html>
